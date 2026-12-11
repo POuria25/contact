@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-y4zarRaS0vwHGaUgEVxiJni/sTxh6dYD9dIucBMnSi0='; connect-src https://api.web3forms.com; form-action https://api.web3forms.com https://web3forms.com; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Pouria Katouzian</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light dark; --bg:#ffffff; --text:#1f2328; --muted:#59636e; --line:#d1d9e0; --field:#f6f8fa; --accent:#1a7f37; --bad:#b35900; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --text:#f0f6fc; --muted:#9198a1; --line:#30363d; --field:#161b22; --accent:#2bd966; --bad:#f0a04b; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+main { max-width:640px; margin:0 auto; padding:32px 16px 48px; }
+.mono, label, button, #status { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace; }
+.term { background:#050505; border:1px solid #30363d; border-radius:18px; padding:14px 18px 20px; color:#e6edf3; }
+.dots { display:flex; gap:8px; margin-bottom:14px; }
+.dots i { width:12px; height:12px; border-radius:50%; background:#ff5f57; }
+.dots i:nth-child(2) { background:#febc2e; }
+.dots i:nth-child(3) { background:#28c840; }
+.term p { margin:0; font-size:15px; overflow-wrap:anywhere; }
+.term .p { color:#1faf4a; }
+.cmd { display:inline-block; overflow:hidden; white-space:pre; vertical-align:bottom; width:14ch; animation:type 1.4s steps(14,end) .4s both; }
+.cur { display:inline-block; width:.6ch; height:1.1em; margin-left:2px; background:#2bd966; vertical-align:text-bottom; animation:blink 1s step-end infinite; }
+@keyframes type { from { width:0; } }
+@keyframes blink { 50% { opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .cmd, .cur { animation:none; } }
+h1 { margin:28px 0 4px; font-size:24px; }
+.lead { margin:0 0 20px; color:var(--muted); }
+label { display:block; margin:16px 0 6px; font-size:14px; color:var(--accent); }
+input, textarea { width:100%; padding:11px 12px; font:inherit; color:var(--text); background:var(--field); border:1px solid var(--line); border-radius:8px; }
+textarea { min-height:160px; resize:vertical; }
+input:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:transparent; }
+button { margin-top:20px; padding:12px 28px; font-size:15px; font-weight:700; color:#2bd966; background:#000000; border:1px solid #30363d; border-radius:8px; cursor:pointer; }
+button:hover { border-color:#2bd966; }
+button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+button:disabled { opacity:.5; cursor:wait; }
+#status { min-height:1.5em; margin:14px 0 0; font-size:14px; color:var(--accent); overflow-wrap:anywhere; }
+#status.bad { color:var(--bad); }
+footer { margin-top:28px; padding-top:16px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); }
+a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="term mono" aria-hidden="true">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <p><span class="p">POuria25@github:~$</span> <span class="cmd">./send_message</span><span class="cur"></span></p>
+  </div>
+
+  <h1>Contact Pouria Katouzian</h1>
+  <p class="lead">Write your message and leave your email so I can reply.</p>
+
+  <form id="f" action="https://api.web3forms.com/submit" method="POST">
+    <input type="hidden" name="access_key" value="803e3e29-bbf5-4711-b222-5a27bd131af5">
+    <input type="hidden" name="subject" value="Message from my GitHub profile">
+    <input type="hidden" name="from_name" value="GitHub contact page">
+    <label for="name">~/name</label>
+    <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+    <label for="email">~/your-email</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+    <label for="message">~/message</label>
+    <textarea id="message" name="message" maxlength="5000" required></textarea>
+    <button id="send" type="submit">send</button>
+    <p id="status" role="status"></p>
+  </form>
+
+  <footer>
+    Messages are delivered through Web3Forms. Please do not send passwords or other secrets.<br>
+    <a href="https://github.com/POuria25">GitHub</a> &middot; <a href="https://t.me/PO_uria">Telegram</a>
+  </footer>
+</main>
+<script>
+(function () {
+  var form = document.getElementById('f'), out = document.getElementById('status'), btn = document.getElementById('send');
+  function say(text, bad) { out.textContent = text; out.className = bad ? 'bad' : ''; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    btn.disabled = true;
+    say('> sending...');
+    fetch(form.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    }).then(function (r) {
+      return r.json().then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || 'error ' + r.status); });
+    }).then(function () {
+      form.reset();
+      say('> message sent. Thank you.');
+    }).catch(function (err) {
+      say('> not sent: ' + err.message + '. You can reach me on Telegram instead.', true);
+    }).then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>
+
